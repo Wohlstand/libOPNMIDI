@@ -166,6 +166,7 @@ To remove MIDI Sequencer, define `OPNMIDI_DISABLE_MIDI_SEQUENCER` macro and remo
 # Changelog
 ## 1.6.3   dev
  * Fixed various crashes when opening certain invalid XMI, MUS, GMF, and RMI files.
+ * Fixed a dead stuck caused by negative length values at XMI files.
 
 ## 1.6.2   2025-08-24
  * Added support for HMI and HMP files!
