@@ -711,6 +711,7 @@ void OPN2::reset(int emulator, unsigned long PCM_RATE, OPNFamily family, void *a
         family = chip->family();
     }
 
+#ifdef OPNMIDI_MIDI2VGM
     // Assign hooks for the VGM dumper
     if(emulator == OPNMIDI_VGM_DUMPER && !m_chips.empty())
     {
@@ -720,6 +721,7 @@ void OPN2::reset(int emulator, unsigned long PCM_RATE, OPNFamily family, void *a
         m_loopEndHook = &VGMFileDumper::loopEndHook;
         m_loopEndHookData = m_chips[0].get();
     }
+#endif
 
     m_chipFamily = family;
     m_numChannels = m_numChips * 6;
