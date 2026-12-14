@@ -694,13 +694,6 @@ void OPN2::reset(int emulator, unsigned long PCM_RATE, OPNFamily family, void *a
 #ifdef OPNMIDI_MIDI2VGM
         case OPNMIDI_VGM_DUMPER:
             chip = new VGMFileDumper(family, i, (i == 0 ? NULL : m_chips[0].get()));
-            if(i == 0)//Set hooks for first chip only
-            {
-                m_loopStartHook = &VGMFileDumper::loopStartHook;
-                m_loopStartHookData = chip;
-                m_loopEndHook  = &VGMFileDumper::loopEndHook;
-                m_loopEndHookData = chip;
-            }
             break;
 #endif
         }
@@ -716,6 +709,16 @@ void OPN2::reset(int emulator, unsigned long PCM_RATE, OPNFamily family, void *a
         chip->setAudioTickHandlerInstance(audioTickHandler);
 #endif
         family = chip->family();
+    }
+
+    // Assign hooks for the VGM dumper
+    if(emulator == OPNMIDI_VGM_DUMPER && !m_chips.empty())
+    {
+        //Set hooks for first chip only
+        m_loopStartHook = &VGMFileDumper::loopStartHook;
+        m_loopStartHookData = m_chips[0].get();
+        m_loopEndHook = &VGMFileDumper::loopEndHook;
+        m_loopEndHookData = m_chips[0].get();
     }
 
     m_chipFamily = family;
